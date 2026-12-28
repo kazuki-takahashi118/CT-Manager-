@@ -4,7 +4,7 @@
     <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
     <application
         android:allowBackup="false"
-        android:label="CT Manager"
+        android:label="VNZ Manager"
         android:icon="@drawable/ic_ct_manager"
         android:roundIcon="@drawable/ic_ct_manager"
         android:theme="@android:style/Theme.Material.NoActionBar"
