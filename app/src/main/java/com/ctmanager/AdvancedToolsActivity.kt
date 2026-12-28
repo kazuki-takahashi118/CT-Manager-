@@ -116,7 +116,9 @@ class AdvancedToolsActivity : Activity() {
         }, request)
     }
 
-    private fun createZipDestination() {\n        startActivityForResult(Intent(Intent.ACTION_CREATE_DOCUMENT).apply {\n            addCategory(Intent.CATEGORY_OPENABLE)\n            type = "application/zip"\n            putExtra(Intent.EXTRA_TITLE, "archive.zip")\n            addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_GRANT_WRITE_URI_PERMISSION)\n        }, chooseZipDestination)\n    }\n\n    @Deprecated("Deprecated by Android, retained for broad API compatibility")
+    private fun createZipDestination() {\n        startActivityForResult(Intent(Intent.ACTION_CREATE_DOCUMENT).apply {\n            addCategory(Intent.CATEGORY_OPENABLE)\n            type = "application/zip"\n            putExtra(Intent.EXTRA_TITLE, "archive.zip")\n            addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_GRANT_WRITE_URI_PERMISSION)\n        }, chooseZipDestination)\n    }
+
+    @Deprecated("Deprecated by Android, retained for broad API compatibility")
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)
         if (resultCode != RESULT_OK) return
