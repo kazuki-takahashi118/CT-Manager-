@@ -122,7 +122,7 @@ class MainActivity : Activity() {
                                 .setItems(arrayOf("Folder", "Text file")) { _, item -> createItem(item == 0) }.show()
                             2 -> showSettingsScreen()
                             3 -> AlertDialog.Builder(this@MainActivity).setTitle("VNZ Manager")
-                                .setMessage("VNZ Manager 0.2.0\nAndroid file manager\n\nDeveloper: Nox gravity\nAI assistance: ChatGPT (GPT-6)")
+                                .setMessage("VNZ Manager 0.2.0\nAndroid file manager\n\nDeveloper: @kazuki-takahashi118\nAI assistance: ChatGPT (GPT-6)")
                                 .setPositiveButton("OK", null).show()
                             4 -> showSupportDialog()
                             5 -> pastePending()
