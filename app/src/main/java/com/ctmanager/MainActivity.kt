@@ -15,6 +15,7 @@ import android.view.Gravity
 import android.view.View
 import android.content.res.ColorStateList
 import com.google.android.material.button.MaterialButton
+import com.google.android.material.card.MaterialCardView
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import android.widget.EditText
 import android.widget.LinearLayout
@@ -676,10 +677,18 @@ class MainActivity : Activity() {
             row.addView(label("›", 21f, muted).apply { gravity = Gravity.CENTER })
         }
         val divider = View(this).apply { setBackgroundColor(0xFF252A2B.toInt()) }
-        return LinearLayout(this).apply {
+        val rowContent = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             addView(row, LinearLayout.LayoutParams(-1, dp(60)))
             addView(divider, LinearLayout.LayoutParams(-1, dp(1)))
+        }
+        return MaterialCardView(this).apply {
+            radius = dp(14).toFloat()
+            cardElevation = 0f
+            setCardBackgroundColor(panel)
+            strokeWidth = dp(1)
+            setStrokeColor(ColorStateList.valueOf(getColor(R.color.vnz_outline)))
+            addView(rowContent)
         }
     }
 
