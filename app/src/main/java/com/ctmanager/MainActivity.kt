@@ -1,7 +1,6 @@
 package com.ctmanager
 
 import android.app.Activity
-import android.app.AlertDialog
 import android.content.Intent
 import android.net.Uri
 import android.provider.Settings
@@ -14,7 +13,9 @@ import android.os.StatFs
 import android.content.pm.PackageManager
 import android.view.Gravity
 import android.view.View
-import android.widget.Button
+import android.content.res.ColorStateList
+import com.google.android.material.button.MaterialButton
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import android.widget.EditText
 import android.widget.LinearLayout
 import android.widget.ScrollView
@@ -63,13 +64,13 @@ class MainActivity : Activity() {
     private val shizukuBinderListener = Shizuku.OnBinderReceivedListener { updateShizukuStatus() }
     private val shizukuBinderDeadListener = Shizuku.OnBinderDeadListener { updateShizukuStatus() }
     // Material You-inspired dark tonal palette (purple seed).
-    private val bg = 0xFF14121A.toInt()
-    private val panel = 0xFF211D29.toInt()
-    private val muted = 0xFFCAC4D0.toInt()
-    private val white = 0xFFEAE6F0.toInt()
-    private val accent = 0xFFD0BCFF.toInt()
-    private val accentContainer = 0xFF4F378B.toInt()
-    private val surfaceVariant = 0xFF49454F.toInt()
+    private val bg by lazy { getColor(R.color.vnz_background) }
+    private val panel by lazy { getColor(R.color.vnz_surface_container) }
+    private val muted by lazy { getColor(R.color.vnz_on_surface_variant) }
+    private val white by lazy { getColor(R.color.vnz_on_surface) }
+    private val accent by lazy { getColor(R.color.vnz_primary) }
+    private val accentContainer by lazy { getColor(R.color.vnz_primary_container) }
+    private val surfaceVariant by lazy { getColor(R.color.vnz_surface_variant) }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -117,7 +118,7 @@ class MainActivity : Activity() {
         bar.addView(label("⋮", 26f, white).apply {
             gravity = Gravity.CENTER
             setOnClickListener {
-                AlertDialog.Builder(this@MainActivity)
+                MaterialAlertDialogBuilder(this@MainActivity)
                     .setItems(arrayOf("Multi-select", "Create  ›", "Advanced tools", "Settings", "About", "Donate", "Paste", "Activity history", "Exit")) { _, which ->
                         when (which) {
                             0 -> toast("Long-press a file to open its actions")
@@ -373,13 +374,14 @@ class MainActivity : Activity() {
     }
 
     private fun actionButton(textValue: String, primary: Boolean, action: () -> Unit) =
-        Button(this).apply {
+        MaterialButton(this).apply {
             text = textValue
             textSize = 11f
             isAllCaps = false
             setTypeface(null, Typeface.BOLD)
             setTextColor(if (primary) bg else white)
-            setBackgroundColor(if (primary) accent else panel)
+            backgroundTintList = ColorStateList.valueOf(if (primary) accent else panel)
+            cornerRadius = dp(18)
             setOnClickListener { action() }
         }
 
