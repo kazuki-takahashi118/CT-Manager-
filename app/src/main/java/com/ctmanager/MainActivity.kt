@@ -115,19 +115,20 @@ class MainActivity : Activity() {
             gravity = Gravity.CENTER
             setOnClickListener {
                 AlertDialog.Builder(this@MainActivity)
-                    .setItems(arrayOf("Multi-select", "Create  ›", "Settings", "About", "Donate", "Paste", "Activity history", "Exit")) { _, which ->
+                    .setItems(arrayOf("Multi-select", "Create  ›", "Advanced tools", "Settings", "About", "Donate", "Paste", "Activity history", "Exit")) { _, which ->
                         when (which) {
                             0 -> toast("Long-press a file to open its actions")
                             1 -> AlertDialog.Builder(this@MainActivity)
                                 .setItems(arrayOf("Folder", "Text file")) { _, item -> createItem(item == 0) }.show()
-                            2 -> showSettingsScreen()
-                            3 -> AlertDialog.Builder(this@MainActivity).setTitle("VNZ Manager")
+                            2 -> startActivity(Intent(this@MainActivity, AdvancedToolsActivity::class.java))
+                            3 -> showSettingsScreen()
+                            4 -> AlertDialog.Builder(this@MainActivity).setTitle("VNZ Manager")
                                 .setMessage("VNZ Manager 0.2.0\nAndroid file manager\n\nDeveloper: @kazuki-takahashi118\nAI assistance: ChatGPT (GPT-6)")
                                 .setPositiveButton("OK", null).show()
-                            4 -> showSupportDialog()
-                            5 -> pastePending()
-                            6 -> showActivityHistory()
-                            7 -> finish()
+                            5 -> showSupportDialog()
+                            6 -> pastePending()
+                            7 -> showActivityHistory()
+                            8 -> finish()
                         }
                     }.show()
             }
