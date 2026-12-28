@@ -193,7 +193,7 @@ class AdvancedToolsActivity : Activity() {
 
     private fun showHex(uri: Uri) {
         try {
-            val bytes = contentResolver.openInputStream(uri)?.use { it.readNBytes(4096) }
+            val bytes = contentResolver.openInputStream(uri)?.use { input ->\n                val buffer = ByteArray(4096)\n                val size = input.read(buffer)\n                if (size <= 0) ByteArray(0) else buffer.copyOf(size)\n            }
                 ?: throw IllegalStateException("Cannot read file")
             val out = StringBuilder()
             var offset = 0
@@ -226,7 +226,7 @@ class AdvancedToolsActivity : Activity() {
                     while (entry != null) {
                         val raw = entry.name.replace('\\', '/')
                         val parts = raw.split('/').filter { it.isNotEmpty() }
-                        require(!entry.isAbsolute && parts.none { it == "." || it == ".." } && !raw.startsWith("/")) {
+                        require(parts.none { it == "." || it == ".." } && !raw.startsWith("/")) {
                             "Unsafe path in ZIP"
                         }
                         if (parts.isNotEmpty()) {
