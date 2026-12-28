@@ -1,7 +1,9 @@
 package com.ctmanager
 
 import android.app.Activity
-import android.app.AlertDialog
+import com.google.android.material.button.MaterialButton
+import com.google.android.material.card.MaterialCardView
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import android.content.ComponentName
 import android.content.Intent
 import android.content.ServiceConnection
@@ -10,7 +12,6 @@ import android.os.IBinder
 import android.content.pm.PackageManager
 import android.text.InputType
 import android.view.Gravity
-import android.widget.Button
 import android.widget.EditText
 import android.widget.LinearLayout
 import android.widget.ScrollView
@@ -70,16 +71,16 @@ class ProtectedStorageActivity : Activity() {
         page = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             setPadding(16, 12, 16, 12)
-            setBackgroundColor(0xFF111315.toInt())
+            setBackgroundColor(getColor(R.color.vnz_background))
         }
         title = TextView(this).apply {
             text = "Protected storage"
             textSize = 21f
-            setTextColor(0xFFF0F3F1.toInt())
+            setTextColor(getColor(R.color.vnz_on_surface))
         }
         status = TextView(this).apply {
             textSize = 12f
-            setTextColor(0xFF929A98.toInt())
+            setTextColor(getColor(R.color.vnz_on_surface_variant))
             setPadding(0, 6, 0, 12)
         }
         page.addView(title)
@@ -101,7 +102,7 @@ class ProtectedStorageActivity : Activity() {
         setContentView(page)
     }
 
-    private fun button(text: String, action: () -> Unit) = Button(this).apply {
+    private fun button(text: String, action: () -> Unit) = MaterialButton(this).apply {
         this.text = text
         isAllCaps = false
         setOnClickListener { action() }
@@ -159,21 +160,28 @@ class ProtectedStorageActivity : Activity() {
         val row = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             setPadding(14, 13, 14, 13)
-            setBackgroundColor(0xFF1B1F21.toInt())
+            setBackgroundColor(getColor(R.color.vnz_surface_container))
             isClickable = true
             setOnClickListener { click() }
             if (longClick != null) setOnLongClickListener { longClick(); true }
         }
-        val nameView = TextView(this).apply { text = name; textSize = 14f; setTextColor(0xFFF0F3F1.toInt()) }
-        val detailView = TextView(this).apply { text = detail; textSize = 11f; setTextColor(0xFF929A98.toInt()) }
+        val nameView = TextView(this).apply { text = name; textSize = 14f; setTextColor(getColor(R.color.vnz_on_surface)) }
+        val detailView = TextView(this).apply { text = detail; textSize = 11f; setTextColor(getColor(R.color.vnz_on_surface_variant)) }
         row.addView(nameView)
         row.addView(detailView)
-        list.addView(row, LinearLayout.LayoutParams(-1, -2).apply { bottomMargin = 5 })
+        val card = MaterialCardView(this).apply {
+            radius = 14f * resources.displayMetrics.density
+            cardElevation = 0f
+            setCardBackgroundColor(getColor(R.color.vnz_surface_container))
+            strokeWidth = 0
+            addView(row)
+        }
+        list.addView(card, LinearLayout.LayoutParams(-1, -2).apply { bottomMargin = 6 })
     }
 
     private fun showActions(path: String, name: String, directory: Boolean) {
         val choices = arrayOf("Open", "Copy", "Cut", "Rename", "Delete", "Information")
-        AlertDialog.Builder(this).setTitle(name).setItems(choices) { _, which ->
+        MaterialAlertDialogBuilder(this).setTitle(name).setItems(choices) { _, which ->
             when (which) {
                 0 -> if (directory) openPath(path) else showInfo(path, name)
                 1 -> { pendingPath = path; pendingMove = false; status.text = "Copied: $name" }
@@ -186,13 +194,13 @@ class ProtectedStorageActivity : Activity() {
     }
 
     private fun showInfo(path: String, name: String) {
-        AlertDialog.Builder(this).setTitle(name).setMessage(path)
+        MaterialAlertDialogBuilder(this).setTitle(name).setMessage(path)
             .setPositiveButton("OK", null).show()
     }
 
     private fun rename(path: String, oldName: String) {
         val input = EditText(this).apply { setText(oldName); setSelection(text.length) }
-        AlertDialog.Builder(this).setTitle("Rename").setView(input)
+        MaterialAlertDialogBuilder(this).setTitle("Rename").setView(input)
             .setNegativeButton("Cancel", null)
             .setPositiveButton("Save") { _, _ ->
                 val remote = service ?: return@setPositiveButton
@@ -202,7 +210,7 @@ class ProtectedStorageActivity : Activity() {
     }
 
     private fun confirmDelete(path: String, name: String) {
-        AlertDialog.Builder(this).setTitle("Delete item?")
+        MaterialAlertDialogBuilder(this).setTitle("Delete item?")
             .setMessage("Delete $name and its contents?")
             .setNegativeButton("Cancel", null)
             .setPositiveButton("Delete") { _, _ ->
@@ -214,7 +222,7 @@ class ProtectedStorageActivity : Activity() {
     private fun createFolder() {
         val parent = currentPath ?: return
         val input = EditText(this).apply { hint = "Folder name" }
-        AlertDialog.Builder(this).setTitle("New folder").setView(input)
+        MaterialAlertDialogBuilder(this).setTitle("New folder").setView(input)
             .setNegativeButton("Cancel", null)
             .setPositiveButton("Create") { _, _ ->
                 val remote = service ?: return@setPositiveButton
