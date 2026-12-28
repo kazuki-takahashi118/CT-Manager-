@@ -3,7 +3,7 @@
 A privacy-first Android file manager project.
 
 ## Credits
-- Developer: Nox gravity
+- Developer: @kazuki-takahashi118
 - AI assistance: ChatGPT (GPT-6)
 
 ## Current MVP
