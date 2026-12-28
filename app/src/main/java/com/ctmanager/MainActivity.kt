@@ -96,11 +96,11 @@ class MainActivity : Activity() {
             orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL
             setPadding(dp(8), dp(7), dp(8), dp(7)); setBackgroundColor(panel)
         }
-        bar.addView(label("CT", 18f, accent, true).apply {
+        bar.addView(label("VNZ", 18f, accent, true).apply {
             gravity = Gravity.CENTER; setOnClickListener { onBackPressed() }
         }, LinearLayout.LayoutParams(dp(40), dp(52)))
         val path = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; gravity = Gravity.CENTER_VERTICAL }
-        pathTitle = label("CT MANAGER", 19f, white, true)
+        pathTitle = label("VNZ MANAGER", 19f, white, true)
         pathSubtitle = label("FILE EXPLORER", 10f, accent, true)
         path.addView(pathTitle); path.addView(pathSubtitle)
         bar.addView(path, LinearLayout.LayoutParams(0, -2, 1f))
@@ -121,8 +121,8 @@ class MainActivity : Activity() {
                             1 -> AlertDialog.Builder(this@MainActivity)
                                 .setItems(arrayOf("Folder", "Text file")) { _, item -> createItem(item == 0) }.show()
                             2 -> showSettingsScreen()
-                            3 -> AlertDialog.Builder(this@MainActivity).setTitle("CT Manager")
-                                .setMessage("CT Manager 0.2.0\nAndroid file manager\n\nCreated by @kazuki-takahashi118")
+                            3 -> AlertDialog.Builder(this@MainActivity).setTitle("VNZ Manager")
+                                .setMessage("VNZ Manager 0.2.0\nAndroid file manager\n\nDeveloper: Nox gravity\nAI assistance: ChatGPT (GPT-6)")
                                 .setPositiveButton("OK", null).show()
                             4 -> showSupportDialog()
                             5 -> pastePending()
@@ -207,7 +207,7 @@ class MainActivity : Activity() {
             setPadding(dp(10), dp(7), dp(10), dp(7))
             setBackgroundColor(0xFF293247.toInt())
         }
-        bar.addView(label("CT", 18f, accent, true).apply {
+        bar.addView(label("VNZ", 18f, accent, true).apply {
             gravity = Gravity.CENTER
             setOnClickListener { buildScreen(); refreshFiles() }
         }, LinearLayout.LayoutParams(dp(46), dp(52)))
@@ -224,10 +224,10 @@ class MainActivity : Activity() {
             "Explorer Behavior",
             "Archive Lab",
             "System Bridge",
-            "About CT Manager"
+            "About VNZ Manager"
         )
         val descriptions = arrayOf(
-            "Make CT Manager feel like your own",
+            "Make VNZ Manager feel like your own",
             "Manage storage permissions and access",
             "Control how files appear in the explorer",
             "Archive tools and format support",
@@ -258,7 +258,7 @@ class MainActivity : Activity() {
     private fun showSettingsSection(section: String) {
         when (section) {
             "Personalization" -> AlertDialog.Builder(this).setTitle("Personalization")
-                .setMessage("CT Manager currently uses its signature dark graphite and lime theme. More appearance controls are planned.")
+                .setMessage("VNZ Manager currently uses its signature dark graphite and lime theme. More appearance controls are planned.")
                 .setPositiveButton("OK", null).show()
             "Storage Control" -> AlertDialog.Builder(this).setTitle("Storage Control")
                 .setItems(arrayOf("Manage all-files access", "Choose a storage folder")) { _, which ->
@@ -269,7 +269,7 @@ class MainActivity : Activity() {
                     toast(if (which == 0) "Hidden-file controls are planned for a future update" else "The explorer currently sorts folders first, then by name")
                 }.show()
             "Archive Lab" -> AlertDialog.Builder(this).setTitle("Archive Lab")
-                .setMessage("Archive creation and extraction are planned for a future CT Manager update.")
+                .setMessage("Archive creation and extraction are planned for a future VNZ Manager update.")
                 .setPositiveButton("OK", null).show()
             "System Bridge" -> AlertDialog.Builder(this).setTitle("System Bridge")
                 .setMessage("Shizuku: " + (if (try { Shizuku.pingBinder() } catch (_: Exception) { false }) "Connected" else "Not connected") +
@@ -280,8 +280,8 @@ class MainActivity : Activity() {
                         1 -> requestShizukuAccess()
                     }
                 }.show()
-            "About CT Manager" -> AlertDialog.Builder(this).setTitle("CT Manager")
-                .setMessage("CT Manager 0.2.0\nAn independent Android file manager.\n\nThank you for trying CT Manager.")
+            "About VNZ Manager" -> AlertDialog.Builder(this).setTitle("VNZ Manager")
+                .setMessage("VNZ Manager 0.2.0\nAn independent Android file manager.\n\nThank you for trying VNZ Manager.")
                 .setNeutralButton("Support the project") { _, _ -> showSupportDialog() }
                 .setPositiveButton("Done", null).show()
         }
@@ -296,12 +296,12 @@ class MainActivity : Activity() {
         supportPanel.addView(label("♥", 38f, 0xFF718FE2.toInt(), true).apply {
             gravity = Gravity.CENTER
         })
-        supportPanel.addView(label("Support CT Manager", 19f, white, true).apply {
+        supportPanel.addView(label("Support VNZ Manager", 19f, white, true).apply {
             gravity = Gravity.CENTER
             setPadding(0, dp(8), 0, dp(8))
         })
         supportPanel.addView(label(
-            "If CT Manager is useful to you, your support helps fund new features and app improvements.",
+            "If VNZ Manager is useful to you, your support helps fund new features and app improvements.",
             14f, muted
         ).apply { gravity = Gravity.CENTER; textAlignment = View.TEXT_ALIGNMENT_CENTER })
         supportPanel.addView(label("PayPal donations: Coming soon", 13f, 0xFF8FAEFF.toInt(), true).apply {
@@ -369,7 +369,7 @@ class MainActivity : Activity() {
                 return
             }
             if (Shizuku.checkSelfPermission() == PackageManager.PERMISSION_GRANTED) {
-                toast("CT Manager already has Shizuku permission")
+                toast("VNZ Manager already has Shizuku permission")
             } else {
                 Shizuku.requestPermission(shizukuRequestCode)
             }
@@ -465,7 +465,7 @@ class MainActivity : Activity() {
             addEmptyState("Grant All files access to browse your device storage.")
             AlertDialog.Builder(this)
                 .setTitle("Storage access")
-                .setMessage("Allow CT Manager to access your device storage. Android/data and Android/obb remain restricted by Android.")
+                .setMessage("Allow VNZ Manager to access your device storage. Android/data and Android/obb remain restricted by Android.")
                 .setNegativeButton("Not now", null)
                 .setNeutralButton("Choose folder") { _, _ -> chooseFolder() }
                 .setPositiveButton("Grant access") { _, _ -> requestAllFilesAccess() }
@@ -808,13 +808,13 @@ class MainActivity : Activity() {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O && !packageManager.canRequestPackageInstalls()) {
             AlertDialog.Builder(this)
                 .setTitle("Allow app installation")
-                .setMessage("Allow CT Manager to request APK installations in Android settings. Android will still ask you to confirm each installation.")
+                .setMessage("Allow VNZ Manager to request APK installations in Android settings. Android will still ask you to confirm each installation.")
                 .setNegativeButton("Cancel", null)
                 .setPositiveButton("Open settings") { _, _ ->
                     try {
                         startActivity(Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES, Uri.parse("package:$packageName")))
                     } catch (_: Exception) {
-                        toast("Open Android Settings and allow installs from CT Manager")
+                        toast("Open Android Settings and allow installs from VNZ Manager")
                     }
                 }.show()
             return
@@ -840,13 +840,13 @@ class MainActivity : Activity() {
             val installIntent = Intent(Intent.ACTION_INSTALL_PACKAGE).apply {
                 setDataAndType(apkUri, mimeType)
                 addFlags(readFlag)
-                clipData = android.content.ClipData.newUri(contentResolver, "CT Manager APK", apkUri)
+                clipData = android.content.ClipData.newUri(contentResolver, "VNZ Manager APK", apkUri)
                 putExtra(Intent.EXTRA_RETURN_RESULT, true)
             }
             startActivity(installIntent)
         } catch (error: Exception) {
             val message = when (error) {
-                is SecurityException -> "Android denied access to this APK. Check CT Manager's install permission."
+                is SecurityException -> "Android denied access to this APK. Check VNZ Manager's install permission."
                 is android.content.ActivityNotFoundException -> "No Android package installer is available. Check that the system Package Installer is enabled."
                 is java.io.IOException -> "Unable to read or prepare this APK file."
                 else -> "Could not open Android's APK installer: ${error.javaClass.simpleName}"
@@ -927,7 +927,7 @@ class MainActivity : Activity() {
             .setNegativeButton("Cancel", null)
             .setPositiveButton("Save") { _, _ ->
                 val newName = input.text.toString().trim()
-                if (newName.isBlank() || newName == "." || newName == ".." || newName.contains("/") || newName.contains("\\\\")) {
+                if (newName.isBlank() || newName == "." || newName == ".." || newName.contains("/") || newName.contains("\\")) {
                     toast("Invalid file name")
                     return@setPositiveButton
                 }
