@@ -116,7 +116,14 @@ class AdvancedToolsActivity : Activity() {
         }, request)
     }
 
-    private fun createZipDestination() {\n        startActivityForResult(Intent(Intent.ACTION_CREATE_DOCUMENT).apply {\n            addCategory(Intent.CATEGORY_OPENABLE)\n            type = "application/zip"\n            putExtra(Intent.EXTRA_TITLE, "archive.zip")\n            addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_GRANT_WRITE_URI_PERMISSION)\n        }, chooseZipDestination)\n    }
+    private fun createZipDestination() {
+        startActivityForResult(Intent(Intent.ACTION_CREATE_DOCUMENT).apply {
+            addCategory(Intent.CATEGORY_OPENABLE)
+            type = "application/zip"
+            putExtra(Intent.EXTRA_TITLE, "archive.zip")
+            addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_GRANT_WRITE_URI_PERMISSION)
+        }, chooseZipDestination)
+    }
 
     @Deprecated("Deprecated by Android, retained for broad API compatibility")
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
@@ -195,7 +202,11 @@ class AdvancedToolsActivity : Activity() {
 
     private fun showHex(uri: Uri) {
         try {
-            val bytes = contentResolver.openInputStream(uri)?.use { input ->\n                val buffer = ByteArray(4096)\n                val size = input.read(buffer)\n                if (size <= 0) ByteArray(0) else buffer.copyOf(size)\n            }
+            val bytes = contentResolver.openInputStream(uri)?.use { input ->
+                val buffer = ByteArray(4096)
+                val size = input.read(buffer)
+                if (size <= 0) ByteArray(0) else buffer.copyOf(size)
+            }
                 ?: throw IllegalStateException("Cannot read file")
             val out = StringBuilder()
             var offset = 0
