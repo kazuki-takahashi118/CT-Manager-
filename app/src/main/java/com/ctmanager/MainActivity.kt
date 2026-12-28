@@ -62,11 +62,14 @@ class MainActivity : Activity() {
     }
     private val shizukuBinderListener = Shizuku.OnBinderReceivedListener { updateShizukuStatus() }
     private val shizukuBinderDeadListener = Shizuku.OnBinderDeadListener { updateShizukuStatus() }
-    private val bg = 0xFF111315.toInt()
-    private val panel = 0xFF1B1F21.toInt()
-    private val muted = 0xFF929A98.toInt()
-    private val white = 0xFFF0F3F1.toInt()
-    private val accent = 0xFFB6E36A.toInt()
+    // Material You-inspired dark tonal palette (purple seed).
+    private val bg = 0xFF14121A.toInt()
+    private val panel = 0xFF211D29.toInt()
+    private val muted = 0xFFCAC4D0.toInt()
+    private val white = 0xFFEAE6F0.toInt()
+    private val accent = 0xFFD0BCFF.toInt()
+    private val accentContainer = 0xFF4F378B.toInt()
+    private val surfaceVariant = 0xFF49454F.toInt()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -122,9 +125,7 @@ class MainActivity : Activity() {
                                 .setItems(arrayOf("Folder", "Text file")) { _, item -> createItem(item == 0) }.show()
                             2 -> startActivity(Intent(this@MainActivity, AdvancedToolsActivity::class.java))
                             3 -> showSettingsScreen()
-                            4 -> AlertDialog.Builder(this@MainActivity).setTitle("VNZ Manager")
-                                .setMessage("VNZ Manager 0.2.0\nAndroid file manager\n\nDeveloper: @kazuki-takahashi118\nAI assistance: ChatGPT (GPT-6)")
-                                .setPositiveButton("OK", null).show()
+                            4 -> showAboutDialog()
                             5 -> showSupportDialog()
                             6 -> pastePending()
                             7 -> showActivityHistory()
@@ -137,7 +138,7 @@ class MainActivity : Activity() {
         searchBox = EditText(this).apply {
             hint = "Search files and folders"; textSize = 14f; setSingleLine(true)
             setTextColor(white); setHintTextColor(muted); setPadding(dp(14), 0, dp(14), 0)
-            setBackgroundColor(0xFF303030.toInt()); visibility = View.GONE
+            setBackgroundColor(surfaceVariant); visibility = View.GONE
             addTextChangedListener(object : TextWatcher {
                 override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
                 override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {
@@ -149,7 +150,7 @@ class MainActivity : Activity() {
         page.addView(searchBox, LinearLayout.LayoutParams(-1, dp(44)).apply { setMargins(dp(10), dp(8), dp(10), dp(4)) })
         locationLabel = label("Select storage folder", 11f, muted, true).apply {
             setPadding(dp(14), dp(10), dp(14), dp(10))
-            setBackgroundColor(0xFF171A1B.toInt())
+            setBackgroundColor(panel)
         }
         page.addView(locationLabel)
         val scroll = ScrollView(this)
@@ -206,7 +207,7 @@ class MainActivity : Activity() {
             orientation = LinearLayout.HORIZONTAL
             gravity = Gravity.CENTER_VERTICAL
             setPadding(dp(10), dp(7), dp(10), dp(7))
-            setBackgroundColor(0xFF293247.toInt())
+            setBackgroundColor(panel)
         }
         bar.addView(label("VNZ", 18f, accent, true).apply {
             gravity = Gravity.CENTER
@@ -281,11 +282,34 @@ class MainActivity : Activity() {
                         1 -> requestShizukuAccess()
                     }
                 }.show()
-            "About VNZ Manager" -> AlertDialog.Builder(this).setTitle("VNZ Manager")
-                .setMessage("VNZ Manager 0.2.0\nAn independent Android file manager.\n\nThank you for trying VNZ Manager.")
-                .setNeutralButton("Support the project") { _, _ -> showSupportDialog() }
-                .setPositiveButton("Done", null).show()
+            "About VNZ Manager" -> showAboutDialog()
         }
+    }
+
+    private fun showAboutDialog() {
+        val aboutView = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(dp(24), dp(18), dp(24), dp(12))
+            setBackgroundColor(bg)
+        }
+        aboutView.addView(label("VNZ Manager", 22f, white, true))
+        aboutView.addView(label("Version 1.0.0  •  Material You", 12f, muted).apply {
+            setPadding(0, dp(4), 0, dp(18))
+        })
+        aboutView.addView(label("Developer", 12f, muted, true))
+        aboutView.addView(label("@kazuki-takahashi118", 16f, 0xFFD0BCFF.toInt(), true).apply {
+            setPadding(0, dp(5), 0, dp(14))
+            setShadowLayer(dp(10).toFloat(), 0f, 0f, 0xFF9B6DFF.toInt())
+        })
+        aboutView.addView(label("AI assistance", 12f, muted, true))
+        aboutView.addView(label("ChatGPT (GPT-6)", 15f, white, true).apply {
+            setPadding(0, dp(5), 0, dp(12))
+        })
+        aboutView.addView(label("An independent Android file manager.", 12f, muted))
+        AlertDialog.Builder(this).setView(aboutView)
+            .setPositiveButton("Done", null)
+            .setNeutralButton("Support") { _, _ -> showSupportDialog() }
+            .show()
     }
 
     private fun showSupportDialog() {
