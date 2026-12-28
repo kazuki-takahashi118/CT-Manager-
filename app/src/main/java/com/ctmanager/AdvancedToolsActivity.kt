@@ -1,12 +1,13 @@
 package com.ctmanager
 
 import android.app.Activity
-import android.app.AlertDialog
+import com.google.android.material.button.MaterialButton
+import com.google.android.material.card.MaterialCardView
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
 import android.view.Gravity
-import android.widget.Button
 import android.widget.EditText
 import android.widget.LinearLayout
 import android.widget.ScrollView
@@ -39,18 +40,18 @@ class AdvancedToolsActivity : Activity() {
         val root = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             setPadding(18, 16, 18, 18)
-            setBackgroundColor(0xFF111315.toInt())
+            setBackgroundColor(getColor(R.color.vnz_background))
         }
         val title = TextView(this).apply {
             text = "VNZ Advanced Tools"
             textSize = 22f
-            setTextColor(0xFFF0F3F1.toInt())
+            setTextColor(getColor(R.color.vnz_on_surface))
             setPadding(0, 4, 0, 14)
         }
         status = TextView(this).apply {
             text = "Choose a tool. Files are accessed through Android's document picker."
             textSize = 12f
-            setTextColor(0xFFB6E36A.toInt())
+            setTextColor(getColor(R.color.vnz_primary))
             setPadding(0, 0, 0, 14)
         }
         root.addView(title)
@@ -74,7 +75,7 @@ class AdvancedToolsActivity : Activity() {
         addTool(list, "Create ZIP", "Choose a folder, then choose where to save the ZIP archive") {
             pickFolder(chooseZipSource)
         }
-        root.addView(Button(this).apply {
+        root.addView(MaterialButton(this).apply {
             text = "Back"
             isAllCaps = false
             setOnClickListener { finish() }
@@ -86,19 +87,26 @@ class AdvancedToolsActivity : Activity() {
         val item = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             setPadding(14, 14, 14, 14)
-            setBackgroundColor(0xFF1B1F21.toInt())
+            setBackgroundColor(getColor(R.color.vnz_surface_container))
             isClickable = true
             isFocusable = true
             setOnClickListener { action() }
         }
         item.addView(TextView(this).apply {
-            text = name; textSize = 16f; setTextColor(0xFFF0F3F1.toInt())
+            text = name; textSize = 16f; setTextColor(getColor(R.color.vnz_on_surface))
         })
         item.addView(TextView(this).apply {
-            text = description; textSize = 11f; setTextColor(0xFF929A98.toInt())
+            text = description; textSize = 11f; setTextColor(getColor(R.color.vnz_on_surface_variant))
             setPadding(0, 5, 0, 0)
         })
-        parent.addView(item, LinearLayout.LayoutParams(-1, -2).apply { bottomMargin = 8 })
+        val card = MaterialCardView(this).apply {
+            radius = 16f * resources.displayMetrics.density
+            cardElevation = 0f
+            setCardBackgroundColor(getColor(R.color.vnz_surface_container))
+            strokeWidth = 0
+            addView(item)
+        }
+        parent.addView(card, LinearLayout.LayoutParams(-1, -2).apply { bottomMargin = 8 })
     }
 
     private fun pick(request: Int, mime: String) {
@@ -163,10 +171,10 @@ class AdvancedToolsActivity : Activity() {
             }
             val editor = EditText(this).apply {
                 setText(source); gravity = Gravity.TOP; minLines = 14
-                setTextColor(0xFFF0F3F1.toInt()); setBackgroundColor(0xFF1B1F21.toInt())
+                setTextColor(getColor(R.color.vnz_on_surface)); setBackgroundColor(getColor(R.color.vnz_surface_container))
                 setPadding(14, 14, 14, 14)
             }
-            AlertDialog.Builder(this).setTitle("Text editor").setView(editor)
+            MaterialAlertDialogBuilder(this).setTitle("Text editor").setView(editor)
                 .setNegativeButton("Close", null)
                 .setPositiveButton("Save") { _, _ ->
                     try {
@@ -195,7 +203,7 @@ class AdvancedToolsActivity : Activity() {
                 @Suppress("DEPRECATION") info.versionCode.toString()
             }
             val message = "App: $label\nPackage: ${info.packageName}\nVersion: ${info.versionName ?: "unknown"} ($version)\nMin SDK: ${info.applicationInfo?.minSdkVersion ?: "unknown"}\nTarget SDK: ${info.applicationInfo?.targetSdkVersion ?: "unknown"}\nActivities: ${info.activities?.size ?: 0}\nRequested permissions: ${info.requestedPermissions?.size ?: 0}"
-            AlertDialog.Builder(this).setTitle("APK information").setMessage(message)
+            MaterialAlertDialogBuilder(this).setTitle("APK information").setMessage(message)
                 .setPositiveButton("OK", null).show()
         } catch (_: Exception) { toast("Could not inspect this APK.") }
     }
@@ -224,7 +232,7 @@ class AdvancedToolsActivity : Activity() {
                 out.append('\n')
                 offset += 16
             }
-            AlertDialog.Builder(this).setTitle("Hex viewer · first 4 KB")
+            MaterialAlertDialogBuilder(this).setTitle("Hex viewer · first 4 KB")
                 .setMessage(out.toString()).setPositiveButton("Close", null).show()
         } catch (_: Exception) { toast("Unable to read this file.") }
     }
