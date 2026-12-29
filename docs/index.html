@@ -23,13 +23,38 @@ section.content{padding:72px 0;border-top:1px solid var(--line)}.section-top{dis
 footer{padding:26px 0 34px;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:18px;color:#a4ad9d;font:10px Arial,sans-serif}.footbrand{color:var(--gold);font-weight:700}
 @media(max-width:820px){.hero{grid-template-columns:1fr;gap:40px;padding:70px 0 58px}.visual{max-width:600px;width:100%;margin:auto}.section-top{display:block}.section-top p{margin-top:12px}.features{grid-template-columns:1fr 1fr}.download{align-items:flex-start;flex-direction:column}}
 @media(max-width:560px){.wrap{width:min(calc(100% - 30px),var(--max))}.nav{height:64px}.navlinks{gap:10px}.navlinks a:not(.nav-cta){display:none}.hero{padding:58px 0 50px}h1{font-size:53px}.lead{font-size:15px}.visual{padding:12px}.storage{padding:13px}.folder-grid{gap:6px}.folder{padding:9px}.trust{grid-template-columns:1fr;margin-bottom:50px}.trust article{border-right:0;border-bottom:1px solid var(--line);padding:14px}.trust article:last-child{border-bottom:0}.content{padding:54px 0!important}.features,.principles{grid-template-columns:1fr}.feature{min-height:0}.feature h3{margin-top:15px}.download{padding:23px}.download h2{font-size:25px}footer{align-items:flex-start;flex-direction:column;gap:8px}}
+/* restrained liquid-glass finish */
+.topbar{background:rgba(13,24,17,.68);backdrop-filter:blur(24px) saturate(155%);-webkit-backdrop-filter:blur(24px) saturate(155%);border-bottom:1px solid rgba(222,231,211,.16);box-shadow:0 8px 28px rgba(0,0,0,.16)}
+.nav-cta,.glass-link{border:1px solid rgba(231,239,224,.27);background:linear-gradient(145deg,rgba(255,255,255,.14),rgba(255,255,255,.035));backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 5px 18px rgba(0,0,0,.16)}
+.nav-cta{padding:11px 18px;border-radius:999px;color:#f0dca9!important;font-size:12px}
+.glass-link{display:inline-flex;align-items:center;justify-content:center;gap:12px;padding:16px 23px;border-radius:16px;color:#fff7e7;font:700 14px Arial,sans-serif;min-height:54px;transition:transform .2s,border-color .2s,background .2s}
+.glass-link:hover{transform:translateY(-2px);border-color:rgba(233,205,143,.7);background:linear-gradient(145deg,rgba(255,255,255,.2),rgba(255,255,255,.06))}
+.glass-link .discord-mark{width:25px;height:25px;display:grid;place-items:center;border-radius:9px;background:rgba(255,255,255,.13);font-size:15px}
+.feature,.principle,.download,.visual{backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.feature{background:linear-gradient(145deg,rgba(35,55,39,.78),rgba(20,34,24,.68));border-color:rgba(207,222,194,.17);border-radius:17px}
+.principle{background:linear-gradient(145deg,rgba(35,55,39,.72),rgba(20,34,24,.64));border-color:rgba(207,222,194,.16);border-radius:16px}
+.download{border-radius:20px;background:linear-gradient(135deg,rgba(39,62,43,.86),rgba(20,35,24,.72));border-color:rgba(216,190,125,.4);box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}
+.visual{border-radius:22px;background:rgba(27,44,30,.58);border-color:rgba(220,231,209,.25);box-shadow:0 22px 55px rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.12)}
+.window{border-radius:13px;overflow:hidden}
+.windowbar{background:rgba(255,255,255,.035)}
+.windowlabel{color:var(--gold)}
+.storage{background:rgba(10,20,13,.4)}
+.storage small,.usage-meta,.file small{color:#c5cdbd}
+.storage .muted{color:#c5cdbd}
+.folder{border-radius:11px;background:rgba(255,255,255,.045);border-color:rgba(213,226,204,.13)}
+.filetype{border-radius:8px}
+.float-tag{border-radius:12px;box-shadow:0 9px 24px rgba(0,0,0,.25)}
+.discord-footer{display:inline-flex;align-items:center;gap:9px;padding:11px 17px;border:1px solid rgba(225,232,216,.22);border-radius:999px;background:rgba(255,255,255,.07);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);color:#f4e7c7;font:700 11px Arial,sans-serif}
+.discord-footer:hover{border-color:var(--gold);background:rgba(255,255,255,.12)}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.topbar,.nav-cta,.glass-link,.feature,.principle,.download,.visual,.discord-footer{background:#18271b}}
+@media(max-width:560px){.glass-link{width:100%;min-height:58px;font-size:15px}.nav-cta{padding:9px 13px}.download-actions{width:100%}.download-actions .glass-link{width:100%}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
 </style>
 </head>
 <body>
   <header class="topbar"><div class="wrap nav">
     <a class="brand" href="#top" aria-label="VNZ Manager home"><span class="logo">VNZ</span><span class="brand-name">VNZ <span>Manager</span></span></a>
-    <nav class="navlinks" aria-label="Main navigation"><a href="#features">Features</a><a href="#principles">Principles</a><a href="#download">Download</a><a href="#faq">FAQ</a><a class="nav-cta" href="https://github.com/kazuki-takahashi118/CT-Manager-" target="_blank" rel="noopener noreferrer">GitHub ↗</a></nav>
+    <nav class="navlinks" aria-label="Main navigation"><a href="#features">Features</a><a href="#principles">Principles</a><a href="#download">Download</a><a href="#faq">FAQ</a><a class="nav-cta" href="https://discord.gg/SvpAspkV7" target="_blank" rel="noopener noreferrer">Join Discord ↗</a></nav>
   </div></header>
   <main id="top">
     <div class="wrap">
@@ -42,10 +67,10 @@ footer{padding:26px 0 34px;border-top:1px solid var(--line);display:flex;align-i
         </div>
         <div class="visual" aria-label="Illustrative VNZ Manager file browser preview">
           <div class="window">
-            <div class="windowbar"><div class="dots"><i></i><i></i><i></i></div><span class="windowlabel">VNZ MANAGER / WINTER EDITION</span><span style="color:#cdb4f5;font-size:11px">•••</span></div>
+            <div class="windowbar"><div class="dots"><i></i><i></i><i></i></div><span class="windowlabel">VNZ MANAGER / WINTER EDITION</span><span style="color:#d6b66f;font-size:11px">•••</span></div>
             <div class="storage">
               <div class="storage-head"><strong>My storage</strong><small>Local files</small></div>
-              <div style="font-size:10px;color:#b5a7c7">Storage used</div><div class="usage"><span></span></div><div class="usage-meta"><span>63% used</span><span>Device storage</span></div>
+              <div style="font-size:10px;color:#c5cdbd">Storage used</div><div class="usage"><span></span></div><div class="usage-meta"><span>63% used</span><span>Device storage</span></div>
               <div class="folder-grid">
                 <div class="folder"><span class="foldericon">▰</span><span><b>Documents</b><small>12 items</small></span></div>
                 <div class="folder"><span class="foldericon">▰</span><span><b>Downloads</b><small>8 items</small></span></div>
@@ -81,7 +106,7 @@ footer{padding:26px 0 34px;border-top:1px solid var(--line);display:flex;align-i
         </div>
       </section>
       <section class="content" id="download">
-        <div class="download"><div><div class="kicker">Christmas release desk</div><h2>Keep up with VNZ.</h2><p>Published builds and release notes are hosted on GitHub. If there is no APK attached to the latest release, a public build is not available yet.</p></div><div class="download-actions"><a class="btn primary" href="https://github.com/kazuki-takahashi118/CT-Manager-/releases" target="_blank" rel="noopener noreferrer">View releases ↗</a><a class="btn secondary" href="https://github.com/kazuki-takahashi118/CT-Manager-" target="_blank" rel="noopener noreferrer">Source code ↗</a></div></div>
+        <div class="download"><div><div class="kicker">Christmas release desk</div><h2>Keep up with VNZ.</h2><p>Published builds and release notes are hosted on GitHub. If there is no APK attached to the latest release, a public build is not available yet.</p></div><div class="download-actions"><a class="btn primary" href="https://github.com/kazuki-takahashi118/CT-Manager-/releases" target="_blank" rel="noopener noreferrer">View releases ↗</a><a class="btn secondary" href="https://github.com/kazuki-takahashi118/CT-Manager-" target="_blank" rel="noopener noreferrer">Source code ↗</a><a class="glass-link" href="https://discord.gg/SvpAspkV7" target="_blank" rel="noopener noreferrer"><span class="discord-mark">◉</span> Join the VNZ Discord <span>↗</span></a></div></div>
       </section>
       <section class="content" id="faq">
         <div class="section-top"><div><div class="kicker">Need to know</div><h2>Quick answers.</h2></div><p>Helpful details about builds, development, and Android storage access.</p></div>
@@ -92,7 +117,7 @@ footer{padding:26px 0 34px;border-top:1px solid var(--line);display:flex;align-i
           <details><summary>Why are some Android folders restricted?</summary><p>Android limits access to certain shared-storage locations. What an app can access depends on Android's security rules and the APIs it uses.</p></details>
         </div>
       </section>
-      <footer><span class="footbrand">VNZ Manager</span><span>Independent Android project · Christmas edition</span><span><a href="https://discord.gg/SvpAspkV7" target="_blank" rel="noopener noreferrer">Discord</a>　·　<a href="https://github.com/kazuki-takahashi118/CT-Manager-" target="_blank" rel="noopener noreferrer">GitHub ↗</a></span></footer>
+      <footer><span class="footbrand">VNZ Manager</span><span>Independent Android project · Christmas edition</span><span><a class="discord-footer" href="https://discord.gg/SvpAspkV7" target="_blank" rel="noopener noreferrer">◉ Join Discord ↗</a>　·　<a href="https://github.com/kazuki-takahashi118/CT-Manager-" target="_blank" rel="noopener noreferrer">GitHub ↗</a></span></footer>
     </div>
   </main>
 </body>
