@@ -3,218 +3,97 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#111315">
-  <meta name="description" content="VNZ Manager is an Android file manager project focused on straightforward file handling and user-controlled storage access.">
-  <title>VNZ Manager — File management, without the noise</title>
+  <meta name="theme-color" content="#100d18">
+  <meta name="description" content="VNZ Manager — a thoughtful Android file manager built around control, clarity and privacy.">
+  <meta property="og:title" content="VNZ Manager — Your files. Your space.">
+  <meta property="og:description" content="A cleaner way to browse and manage files on Android.">
+  <title>VNZ Manager — Your files. Your space.</title>
   <style>
-    :root {
-      color-scheme: dark;
-      --bg: #111315;
-      --surface: #191c1f;
-      --surface-2: #202428;
-      --line: #30363b;
-      --text: #edf0f2;
-      --muted: #9ba4aa;
-      --soft: #c5ccd0;
-      --accent: #a8c5b5;
-      --accent-ink: #17221c;
-      --max: 1080px;
-    }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      margin: 0;
-      background: var(--bg);
-      color: var(--text);
-      font: 15px/1.65 Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      -webkit-font-smoothing: antialiased;
-    }
-    a { color: inherit; text-decoration: none; }
-    a:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
-    .wrap { width: min(calc(100% - 40px), var(--max)); margin: 0 auto; }
-    header { border-bottom: 1px solid var(--line); }
-    .nav { min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
-    .brand { display: inline-flex; align-items: center; gap: 11px; font-size: 15px; font-weight: 650; letter-spacing: -.025em; }
-    .mark {
-      width: 30px; height: 30px; display: grid; place-items: center;
-      border: 1px solid #65786d; border-radius: 8px; color: var(--accent);
-      font-size: 14px; font-weight: 750;
-    }
-    .nav-links { display: flex; align-items: center; gap: 25px; color: var(--muted); font-size: 13px; }
-    .nav-links a:hover, .text-link:hover { color: var(--text); }
-    .nav-links .github { color: var(--text); border: 1px solid var(--line); padding: 7px 12px; border-radius: 6px; }
-    .hero { padding: 94px 0 82px; display: grid; grid-template-columns: 1.12fr .88fr; gap: 64px; align-items: center; }
-    .eyebrow { color: var(--accent); font-size: 11px; font-weight: 700; letter-spacing: .15em; text-transform: uppercase; }
-    h1 { max-width: 620px; margin: 18px 0 18px; font-size: clamp(40px, 6vw, 66px); line-height: 1.04; letter-spacing: -.065em; font-weight: 650; }
-    .intro { max-width: 530px; color: var(--muted); font-size: 17px; line-height: 1.7; }
-    .actions { display: flex; flex-wrap: wrap; gap: 11px; margin-top: 30px; }
-    .button { display: inline-flex; align-items: center; justify-content: center; min-height: 43px; padding: 0 16px; border-radius: 6px; font-size: 13px; font-weight: 650; transition: background .18s ease, border-color .18s ease; }
-    .button.primary { background: var(--accent); color: var(--accent-ink); }
-    .button.primary:hover { background: #bdd4c7; }
-    .button.secondary { border: 1px solid var(--line); color: var(--soft); }
-    .button.secondary:hover { background: var(--surface); border-color: #56615b; }
-    .preview {
-      min-height: 330px; padding: 22px; border: 1px solid var(--line); border-radius: 10px;
-      background: linear-gradient(145deg, #1c2220, #171a1c 62%);
-      box-shadow: 0 22px 70px #0003;
-    }
-    .preview-top { display: flex; justify-content: space-between; align-items: center; padding-bottom: 17px; border-bottom: 1px solid var(--line); color: var(--muted); font-size: 11px; }
-    .preview-title { color: var(--text); font-size: 13px; font-weight: 650; }
-    .file-list { padding-top: 12px; }
-    .file-row { display: flex; align-items: center; gap: 12px; padding: 12px 7px; border-bottom: 1px solid #ffffff0b; }
-    .file-icon { width: 34px; height: 34px; display: grid; place-items: center; flex: 0 0 34px; border-radius: 7px; background: #29322e; color: var(--accent); font-size: 13px; }
-    .file-name { font-size: 12px; font-weight: 600; }
-    .file-meta { display: block; color: var(--muted); font-size: 10px; margin-top: 2px; }
-    .file-size { margin-left: auto; color: var(--muted); font-size: 10px; }
-    .preview-note { margin: 16px 2px 0; color: var(--muted); font-size: 10px; }
-    .rule { border: 0; border-top: 1px solid var(--line); }
-    section { padding: 62px 0; }
-    .section-head { max-width: 600px; margin-bottom: 30px; }
-    .section-kicker { color: var(--accent); font-size: 10px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
-    h2 { margin: 9px 0 8px; font-size: 29px; line-height: 1.2; letter-spacing: -.045em; font-weight: 620; }
-    .section-copy { margin: 0; color: var(--muted); }
-    .feature-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
-    .feature { min-height: 166px; padding: 21px; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; }
-    .feature-index { color: var(--accent); font-size: 11px; font-variant-numeric: tabular-nums; }
-    .feature h3 { margin: 19px 0 6px; font-size: 15px; letter-spacing: -.02em; }
-    .feature p { margin: 0; color: var(--muted); font-size: 13px; }
-    .details-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 46px; }
-    .detail-block { padding-top: 20px; border-top: 1px solid var(--line); }
-    .detail-block h3 { margin: 0 0 8px; font-size: 16px; }
-    .detail-block p { margin: 0; color: var(--muted); font-size: 13px; }
-    .release-row { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 19px 0; border-top: 1px solid var(--line); }
-    .release-row:last-child { border-bottom: 1px solid var(--line); }
-    .release-title { font-size: 14px; font-weight: 600; }
-    .release-sub { color: var(--muted); font-size: 12px; }
-    .text-link { color: var(--accent); font-size: 12px; font-weight: 650; white-space: nowrap; }
-    .faq { max-width: 760px; }
-    details { border-top: 1px solid var(--line); padding: 16px 0; }
-    details:last-child { border-bottom: 1px solid var(--line); }
-    summary { cursor: pointer; font-size: 13px; font-weight: 600; }
-    details p { margin: 9px 0 0; max-width: 650px; color: var(--muted); font-size: 13px; }
-    .end-card { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 27px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
-    .end-card h2 { margin: 0 0 5px; font-size: 21px; }
-    .end-card p { margin: 0; color: var(--muted); font-size: 13px; }
-    footer { margin-top: 68px; padding: 22px 0 30px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; gap: 20px; color: var(--muted); font-size: 11px; }
-    @media (max-width: 760px) {
-      .wrap { width: min(calc(100% - 32px), var(--max)); }
-      .nav { min-height: 64px; }
-      .nav-links { gap: 14px; }
-      .nav-links a:not(.github) { display: none; }
-      .hero { padding: 66px 0 58px; grid-template-columns: 1fr; gap: 38px; }
-      .preview { min-height: 0; }
-      section { padding: 48px 0; }
-      .feature-grid { grid-template-columns: 1fr; }
-      .feature { min-height: 0; }
-      .feature h3 { margin-top: 12px; }
-      .details-grid { grid-template-columns: 1fr; gap: 24px; }
-      .end-card { align-items: flex-start; flex-direction: column; }
-      footer { flex-direction: column; gap: 5px; }
-    }
-    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition-duration: .01ms !important; } }
+    :root{color-scheme:dark;--bg:#100d18;--bg2:#151020;--panel:#1b1628;--panel2:#241d34;--line:#352b49;--text:#f5f0ff;--muted:#b7accb;--purple:#c7a7ff;--purple2:#9b6cff;--pink:#f0a9e8;--mint:#a8ead8;--max:1160px}
+    *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:88px}body{margin:0;background:radial-gradient(ellipse at 75% 8%,#38205a55,transparent 34%),radial-gradient(ellipse at 5% 35%,#42205a33,transparent 32%),var(--bg);color:var(--text);font:15px/1.65 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+    a{color:inherit;text-decoration:none}a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--purple);outline-offset:4px}.wrap{width:min(calc(100% - 44px),var(--max));margin:auto}
+    .topbar{position:sticky;top:0;z-index:20;background:#100d18d9;backdrop-filter:blur(18px);border-bottom:1px solid #ffffff12}.nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:24px}.brand{display:flex;align-items:center;gap:12px;font-weight:750;letter-spacing:-.04em}.logo{width:39px;height:39px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(145deg,#d7baff,#8c5ce5);color:#1b102b;box-shadow:0 0 30px #a56bff55;font-size:13px;font-weight:900}.brand-name{font-size:16px}.brand-name span{color:var(--purple)}.navlinks{display:flex;align-items:center;gap:28px;color:var(--muted);font-size:13px}.navlinks a:hover{color:var(--text)}.nav-cta{padding:10px 16px;border:1px solid #8d6bc0;border-radius:999px;color:var(--purple)!important;background:#a779ff12}
+    .hero{padding:100px 0 88px;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;min-height:610px}.pill{display:inline-flex;align-items:center;gap:9px;border:1px solid #74549b88;background:#a779ff12;border-radius:999px;padding:7px 13px;color:#d7c3ff;font-size:11px;font-weight:700;letter-spacing:.09em;text-transform:uppercase}.pulse{width:7px;height:7px;border-radius:50%;background:var(--mint);box-shadow:0 0 12px var(--mint)}h1{font-size:clamp(48px,7vw,82px);line-height:.99;letter-spacing:-.075em;margin:25px 0 22px;font-weight:780;max-width:650px}.gradient{background:linear-gradient(100deg,#fff 5%,#d5baff 48%,#f0a9e8 95%);-webkit-background-clip:text;background-clip:text;color:transparent}.lead{max-width:510px;color:var(--muted);font-size:17px;line-height:1.8}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:31px}.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:13px 19px;border-radius:999px;font-size:13px;font-weight:750;transition:transform .2s,box-shadow .2s,border-color .2s}.btn:hover{transform:translateY(-2px)}.primary{background:linear-gradient(120deg,#d8bdff,#a477f4);color:#211333;box-shadow:0 10px 32px #a477f433}.primary:hover{box-shadow:0 14px 40px #a477f466}.secondary{border:1px solid #59466f;background:#ffffff06;color:var(--text)}.secondary:hover{border-color:var(--purple)}
+    .visual{position:relative;padding:24px;border:1px solid #8d6bc044;border-radius:30px;background:linear-gradient(145deg,#21182fdd,#171323ee);box-shadow:0 30px 100px #0008,0 0 70px #a477f41c;overflow:hidden}.visual:before{content:"";position:absolute;width:270px;height:270px;right:-90px;top:-120px;border-radius:50%;background:#a477f433;filter:blur(50px)}.window{position:relative;border:1px solid #ffffff17;background:#130f1e;border-radius:20px;overflow:hidden}.windowbar{display:flex;align-items:center;justify-content:space-between;padding:17px 19px;border-bottom:1px solid #ffffff12}.dots{display:flex;gap:6px}.dots i{width:7px;height:7px;border-radius:50%;background:#745d91}.windowlabel{color:#a99bbb;font-size:10px;letter-spacing:.12em}.storage{padding:20px}.storage-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:17px}.storage-head strong{font-size:14px}.storage-head small{color:var(--muted);font-size:10px}.usage{height:7px;border-radius:99px;background:#30263e;overflow:hidden;margin:12px 0 7px}.usage span{display:block;width:63%;height:100%;border-radius:99px;background:linear-gradient(90deg,#9c6df0,#e2a6e9)}.usage-meta{display:flex;justify-content:space-between;color:#a99bbb;font-size:10px}.folder-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:22px}.folder{display:flex;align-items:center;gap:11px;padding:13px;border:1px solid #ffffff12;background:#211a2e;border-radius:13px}.foldericon{width:34px;height:34px;display:grid;place-items:center;border-radius:11px;background:#a477f41c;color:#d4baff;font-size:16px}.folder b{display:block;font-size:11px}.folder small{display:block;color:#9f93b1;font-size:9px;margin-top:2px}.recent{margin-top:24px}.recent-title{display:flex;justify-content:space-between;color:#b9accb;font-size:10px;margin-bottom:9px}.file{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid #ffffff0d}.filetype{width:30px;height:30px;display:grid;place-items:center;border-radius:9px;background:#30233f;color:#d5baff;font-size:9px;font-weight:800}.file b{font-size:10px}.file small{display:block;color:#988ba9;font-size:9px}.filesize{margin-left:auto;color:#988ba9;font-size:9px}.float-tag{position:absolute;right:-10px;bottom:25px;border:1px solid #a98add66;background:#251a37;padding:12px 15px;border-radius:14px;color:#d9c5ff;font-size:10px;box-shadow:0 12px 35px #0007}
+    .trust{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:0 0 80px}.trust article{padding:20px;border:1px solid #ffffff12;background:#ffffff05;border-radius:17px}.trust strong{display:block;font-size:14px}.trust span{color:var(--muted);font-size:11px}
+    section.content{padding:78px 0;border-top:1px solid #ffffff12}.section-top{display:flex;justify-content:space-between;align-items:end;gap:28px;margin-bottom:32px}.kicker{color:var(--purple);font-size:10px;font-weight:800;letter-spacing:.18em;text-transform:uppercase}.section-top h2{font-size:clamp(30px,4vw,46px);line-height:1.1;letter-spacing:-.055em;margin:10px 0 0}.section-top p{max-width:430px;color:var(--muted);margin:0;font-size:13px}
+    .features{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.feature{padding:25px;border:1px solid #ffffff13;border-radius:20px;background:linear-gradient(145deg,#211a30,#191423);min-height:210px;transition:transform .2s,border-color .2s}.feature:hover{transform:translateY(-4px);border-color:#9c76d866}.feature-icon{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;background:#a477f41c;color:#d9c4ff;font-size:19px}.feature h3{margin:22px 0 8px;font-size:16px}.feature p{margin:0;color:var(--muted);font-size:12px;line-height:1.8}
+    .principles{display:grid;grid-template-columns:1fr 1fr;gap:14px}.principle{padding:24px;border:1px solid #ffffff12;border-radius:18px;background:#ffffff05}.principle h3{font-size:14px;margin:0 0 8px}.principle p{margin:0;color:var(--muted);font-size:12px;line-height:1.8}.num{color:var(--purple);font-size:10px;font-weight:800;letter-spacing:.12em;margin-bottom:15px}
+    .download{position:relative;display:flex;align-items:center;justify-content:space-between;gap:30px;padding:36px;border-radius:25px;border:1px solid #9972d655;background:radial-gradient(ellipse at 90% 0%,#a477f42b,transparent 55%),linear-gradient(120deg,#251b36,#1a1427)}.download h2{font-size:30px;letter-spacing:-.05em;margin:0 0 8px}.download p{margin:0;color:var(--muted);font-size:13px;max-width:520px}.download-actions{display:flex;gap:10px;flex-wrap:wrap}
+    .faq{max-width:820px}.faq details{border-top:1px solid #ffffff16;padding:19px 2px}.faq details:last-child{border-bottom:1px solid #ffffff16}.faq summary{cursor:pointer;font-size:13px;font-weight:700;list-style:none}.faq summary::-webkit-details-marker{display:none}.faq summary:after{content:"＋";float:right;color:var(--purple);font-size:17px}.faq details[open] summary:after{content:"−"}.faq p{color:var(--muted);font-size:12px;max-width:700px;margin:12px 0 0}
+    footer{padding:28px 0 36px;border-top:1px solid #ffffff12;display:flex;align-items:center;justify-content:space-between;gap:20px;color:#9487a6;font-size:10px}.footbrand{color:#e8ddf8;font-weight:750}
+    @media(max-width:820px){.hero{grid-template-columns:1fr;gap:42px;padding:75px 0 65px}.hero-copy{max-width:650px}.visual{max-width:600px;width:100%;margin:auto}.trust{margin-bottom:50px}.section-top{display:block}.section-top p{margin-top:12px}.features{grid-template-columns:1fr 1fr}.download{align-items:flex-start;flex-direction:column}}
+    @media(max-width:560px){.wrap{width:min(calc(100% - 30px),var(--max))}.nav{height:66px}.navlinks{gap:12px}.navlinks a:not(.nav-cta){display:none}.hero{padding:62px 0 54px}h1{font-size:53px}.lead{font-size:15px}.visual{padding:12px;border-radius:22px}.storage{padding:14px}.folder-grid{gap:7px}.folder{padding:10px}.trust{grid-template-columns:1fr;gap:8px}.trust article{padding:15px}.content{padding:58px 0!important}.features,.principles{grid-template-columns:1fr}.feature{min-height:0}.feature h3{margin-top:16px}.download{padding:25px}.download h2{font-size:25px}footer{align-items:flex-start;flex-direction:column;gap:7px}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
   </style>
 </head>
 <body>
-  <header>
-    <div class="wrap nav">
-      <a class="brand" href="#top" aria-label="VNZ Manager home"><span class="mark">VNZ</span><span>VNZ Manager</span></a>
-      <nav class="nav-links" aria-label="Main navigation">
-        <a href="#features">Features</a>
-        <a href="#about">About</a>
-        <a href="#releases">Releases</a>
-        <a href="https://discord.gg/SvpAspkV7" target="_blank" rel="noopener noreferrer">Discord</a>
-        <a class="github" href="https://github.com/kazuki-takahashi118/CT-Manager-" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-      </nav>
-    </div>
-  </header>
-
+  <header class="topbar"><div class="wrap nav">
+    <a class="brand" href="#top" aria-label="VNZ Manager home"><span class="logo">VNZ</span><span class="brand-name">VNZ <span>Manager</span></span></a>
+    <nav class="navlinks" aria-label="Main navigation"><a href="#features">Features</a><a href="#principles">Principles</a><a href="#download">Download</a><a href="#faq">FAQ</a><a class="nav-cta" href="https://github.com/kazuki-takahashi118/CT-Manager-" target="_blank" rel="noopener noreferrer">GitHub ↗</a></nav>
+  </div></header>
   <main id="top">
     <div class="wrap">
-      <section class="hero" aria-labelledby="hero-title">
-        <div>
-          <div class="eyebrow">An Android file manager project</div>
-          <h1>Files, handled with care.</h1>
-          <p class="intro">VNZ Manager is a straightforward file manager built around user-controlled folder access. No accounts, no ads, and no unnecessary noise.</p>
-          <div class="actions">
-            <a class="button primary" href="https://github.com/kazuki-takahashi118/CT-Manager-/releases" target="_blank" rel="noopener noreferrer">View releases ↗</a>
-            <a class="button secondary" href="https://github.com/kazuki-takahashi118/CT-Manager-" target="_blank" rel="noopener noreferrer">Explore the source</a>
+      <section class="hero">
+        <div class="hero-copy">
+          <div class="pill"><i class="pulse"></i> Android file manager · In development</div>
+          <h1>Your files.<br><span class="gradient">Your space.</span></h1>
+          <p class="lead">Meet VNZ Manager — a cleaner, calmer way to browse and organize files on Android. Built around useful tools, clear design, and storage access that stays in your hands.</p>
+          <div class="actions"><a class="btn primary" href="https://github.com/kazuki-takahashi118/CT-Manager-/releases" target="_blank" rel="noopener noreferrer">Explore releases <span>↗</span></a><a class="btn secondary" href="#features">Discover the project <span>↓</span></a></div>
+        </div>
+        <div class="visual" aria-label="Illustrative VNZ Manager file browser preview">
+          <div class="window">
+            <div class="windowbar"><div class="dots"><i></i><i></i><i></i></div><span class="windowlabel">VNZ MANAGER / STORAGE</span><span style="color:#cdb4f5;font-size:11px">•••</span></div>
+            <div class="storage">
+              <div class="storage-head"><strong>My storage</strong><small>Local files</small></div>
+              <div style="font-size:10px;color:#b5a7c7">Storage used</div><div class="usage"><span></span></div><div class="usage-meta"><span>63% used</span><span>Device storage</span></div>
+              <div class="folder-grid">
+                <div class="folder"><span class="foldericon">▰</span><span><b>Documents</b><small>12 items</small></span></div>
+                <div class="folder"><span class="foldericon">▰</span><span><b>Downloads</b><small>8 items</small></span></div>
+                <div class="folder"><span class="foldericon">▰</span><span><b>Pictures</b><small>24 items</small></span></div>
+                <div class="folder"><span class="foldericon">▰</span><span><b>Projects</b><small>5 items</small></span></div>
+              </div>
+              <div class="recent"><div class="recent-title"><span>RECENT FILES</span><span>VIEW ALL</span></div>
+                <div class="file"><span class="filetype">TXT</span><span><b>readme.txt</b><small>Text document</small></span><span class="filesize">4 KB</span></div>
+                <div class="file"><span class="filetype">ZIP</span><span><b>project-files.zip</b><small>Archive</small></span><span class="filesize">2.4 MB</span></div>
+                <div class="file"><span class="filetype">PNG</span><span><b>wallpaper.png</b><small>Image</small></span><span class="filesize">1.2 MB</span></div>
+              </div>
+            </div>
           </div>
-        </div>
-        <div class="preview" aria-label="Illustrative file list preview">
-          <div class="preview-top"><span class="preview-title">Storage / Documents</span><span>FILE VIEW</span></div>
-          <div class="file-list">
-            <div class="file-row"><span class="file-icon">▤</span><span><span class="file-name">Documents</span><span class="file-meta">Folder · Updated recently</span></span><span class="file-size">Folder</span></div>
-            <div class="file-row"><span class="file-icon">▧</span><span><span class="file-name">Projects</span><span class="file-meta">Folder</span></span><span class="file-size">Folder</span></div>
-            <div class="file-row"><span class="file-icon">TXT</span><span><span class="file-name">notes.txt</span><span class="file-meta">Plain text document</span></span><span class="file-size">4 KB</span></div>
-            <div class="file-row"><span class="file-icon">PDF</span><span><span class="file-name">readme.pdf</span><span class="file-meta">PDF document</span></span><span class="file-size">—</span></div>
-          </div>
-          <p class="preview-note">Conceptual preview for this website. Not an in-app screenshot.</p>
+          <div class="float-tag">✦ Made for Android</div>
         </div>
       </section>
-
-      <hr class="rule">
-
-      <section id="features">
-        <div class="section-head">
-          <div class="section-kicker">What it does</div>
-          <h2>Useful basics. Done properly.</h2>
-          <p class="section-copy">The current MVP focuses on everyday file and folder tasks, with access granted through Android's system picker.</p>
-        </div>
-        <div class="feature-grid">
-          <article class="feature"><span class="feature-index">01 / BROWSE</span><h3>Browse folders</h3><p>Choose a folder with Android's Storage Access Framework and navigate its contents.</p></article>
-          <article class="feature"><span class="feature-index">02 / ORGANIZE</span><h3>Manage files</h3><p>Create folders and text files, and delete selected items with confirmation.</p></article>
-          <article class="feature"><span class="feature-index">03 / READ</span><h3>Work with text</h3><p>Open and edit plain-text files without adding an account or cloud service.</p></article>
+      <div class="trust"><article><strong>✦ No account needed</strong><span>Keep the experience straightforward.</span></article><article><strong>◈ User-controlled access</strong><span>You choose the folders the app can access.</span></article><article><strong>⌁ Focused by design</strong><span>Useful file tools, without extra noise.</span></article></div>
+      <section class="content" id="features">
+        <div class="section-top"><div><div class="kicker">The essentials</div><h2>Simple tools.<br>Thoughtful experience.</h2></div><p>The current project focuses on everyday file and folder tasks. Features shown here reflect the project's stated MVP, not a promise of unreleased functionality.</p></div>
+        <div class="features">
+          <article class="feature"><div class="feature-icon">▤</div><h3>Browse folders</h3><p>Navigate folders you choose through Android's Storage Access Framework.</p></article>
+          <article class="feature"><div class="feature-icon">＋</div><h3>Organize files</h3><p>Create folders and text files, and remove selected items with confirmation.</p></article>
+          <article class="feature"><div class="feature-icon">T</div><h3>Edit text</h3><p>Open and edit plain-text files without adding an account or cloud service.</p></article>
         </div>
       </section>
-
-      <hr class="rule">
-
-      <section id="about">
-        <div class="section-head">
-          <div class="section-kicker">Project principles</div>
-          <h2>Access stays in your hands.</h2>
-        </div>
-        <div class="details-grid">
-          <div class="detail-block"><h3>User-granted storage access</h3><p>VNZ Manager uses Android's Storage Access Framework. You choose which folder the app can access, and the app keeps that permission for later use.</p></div>
-          <div class="detail-block"><h3>Privacy-first by design</h3><p>The current project source does not include analytics, advertising, account sign-in, or a network permission. See the repository for the latest implementation.</p></div>
-          <div class="detail-block"><h3>Android project</h3><p>The intended compatibility range is Android 10 through Android 16. Actual device compatibility should be confirmed against published builds.</p></div>
-          <div class="detail-block"><h3>Still being developed</h3><p>VNZ Manager is an evolving project. Features and availability can change as development continues.</p></div>
+      <section class="content" id="principles">
+        <div class="section-top"><div><div class="kicker">Built on principles</div><h2>Control first.<br>Clarity always.</h2></div><p>A file manager should make your files easier to work with — while keeping permissions understandable and intentional.</p></div>
+        <div class="principles">
+          <article class="principle"><div class="num">01 / PERMISSIONS</div><h3>Your folders, your choice</h3><p>VNZ Manager uses Android's Storage Access Framework. You select the folder the app can access, and Android manages that permission.</p></article>
+          <article class="principle"><div class="num">02 / PRIVACY</div><h3>No unnecessary accounts</h3><p>The current source does not include analytics, advertising, account sign-in, or a network permission. Check the repository for the latest implementation.</p></article>
+          <article class="principle"><div class="num">03 / COMPATIBILITY</div><h3>Made for Android</h3><p>The project's intended range is Android 10 through Android 16. Actual compatibility depends on the published build and device.</p></article>
+          <article class="principle"><div class="num">04 / DEVELOPMENT</div><h3>Growing step by step</h3><p>VNZ Manager is still in development. Features and availability can change as the project evolves.</p></article>
         </div>
       </section>
-
-      <hr class="rule">
-
-      <section id="releases">
-        <div class="section-head">
-          <div class="section-kicker">Downloads & updates</div>
-          <h2>Releases</h2>
-          <p class="section-copy">Published builds and their notes belong on GitHub Releases. This website does not host APK files.</p>
-        </div>
-        <div class="release-row"><div><div class="release-title">Android application</div><div class="release-sub">Check the latest published version and release notes.</div></div><a class="text-link" href="https://github.com/kazuki-takahashi118/CT-Manager-/releases" target="_blank" rel="noopener noreferrer">Open releases ↗</a></div>
-        <div class="release-row"><div><div class="release-title">Source code</div><div class="release-sub">Review commits, source files, and project changes.</div></div><a class="text-link" href="https://github.com/kazuki-takahashi118/CT-Manager-" target="_blank" rel="noopener noreferrer">Open repository ↗</a></div>
+      <section class="content" id="download">
+        <div class="download"><div><div class="kicker">Get the latest</div><h2>Follow every release.</h2><p>Published builds and release notes are hosted on GitHub. If there is no APK attached to the latest release, a public build is not available yet.</p></div><div class="download-actions"><a class="btn primary" href="https://github.com/kazuki-takahashi118/CT-Manager-/releases" target="_blank" rel="noopener noreferrer">View releases ↗</a><a class="btn secondary" href="https://github.com/kazuki-takahashi118/CT-Manager-" target="_blank" rel="noopener noreferrer">Source code ↗</a></div></div>
       </section>
-
-      <hr class="rule">
-
-      <section id="faq">
-        <div class="section-head">
-          <div class="section-kicker">Help</div>
-          <h2>Common questions</h2>
-        </div>
+      <section class="content" id="faq">
+        <div class="section-top"><div><div class="kicker">Need to know</div><h2>Quick answers.</h2></div><p>Helpful details about builds, development, and Android storage access.</p></div>
         <div class="faq">
-          <details><summary>Where can I download VNZ Manager?</summary><p>Open the GitHub Releases page. An APK will be available there when a build has been published. If no APK is attached, there is no public build to download yet.</p></details>
-          <details><summary>Is VNZ Manager finished?</summary><p>No. It is still in development. The repository is the best place to check the current state of the project.</p></details>
-          <details><summary>How can I report a problem?</summary><p>Open an issue on GitHub and include your Android version, app version, what you expected, and what happened.</p></details>
-          <details><summary>Why can't I access some Android folders?</summary><p>Android restricts access to certain shared-storage locations. What an app can access depends on Android's rules and the APIs it implements.</p></details>
+          <details><summary>Where can I download VNZ Manager?</summary><p>Visit the GitHub Releases page. An APK is available only when a build has been attached to a published release.</p></details>
+          <details><summary>Is VNZ Manager finished?</summary><p>Not yet. It is an ongoing project. The repository and release notes are the best places to check its current status.</p></details>
+          <details><summary>How do I report a problem?</summary><p>Open an issue in the GitHub repository and include your Android version, app version, what you expected, and what happened.</p></details>
+          <details><summary>Why are some Android folders restricted?</summary><p>Android limits access to certain shared-storage locations. What an app can access depends on Android's security rules and the APIs it uses.</p></details>
         </div>
       </section>
-
-      <div class="end-card">
-        <div><h2>Follow the project.</h2><p>Join the community on Discord, or follow development on GitHub.</p></div>
-        <div class="actions" style="margin-top:0"><a class="button primary" href="https://discord.gg/SvpAspkV7" target="_blank" rel="noopener noreferrer">Join Discord ↗</a><a class="button secondary" href="https://github.com/kazuki-takahashi118/CT-Manager-" target="_blank" rel="noopener noreferrer">Visit repository ↗</a></div>
-      </div>
-
-      <footer><span>© VNZ Manager · Independent Android project</span><span>Website content and source on GitHub</span></footer>
+      <footer><span class="footbrand">VNZ Manager</span><span>Independent Android project · Designed with care</span><span><a href="https://discord.gg/SvpAspkV7" target="_blank" rel="noopener noreferrer">Discord</a>　·　<a href="https://github.com/kazuki-takahashi118/CT-Manager-" target="_blank" rel="noopener noreferrer">GitHub ↗</a></span></footer>
     </div>
   </main>
 </body>
